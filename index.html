@@ -380,7 +380,7 @@ footer p {
         <img src="crochet3.png" alt="Cozy Green Crochet Blanket">
         <p>Soft, warm handmade crochet blankets featuring unique patterns and cozy textures.</p>
         <p class="product-price">$90</p>
-        <a class="buy-button" href="#">Buy Now</a>
+        <div id="paypal-container-V2498QE5X5B3N"></div>
     </article>
 
     <article>
@@ -478,6 +478,9 @@ footer p {
   paypal.HostedButtons({
     hostedButtonId: "P8GH6VYKEZXGG",
   }).render("#paypal-container-P8GH6VYKEZXGG");
+         paypal.HostedButtons({
+  hostedButtonId: "V2498QE5X5B3N",
+}).render("#paypal-container-V2498QE5X5B3N");
 </script>
 </body>
 </html>
