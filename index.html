@@ -351,13 +351,22 @@ footer p {
 
     <p>Explore a selection of handmade pieces.</p>
 
-    <article>
-        <h3>Crochet Cardigans</h3>
-        <img src="crochet1.png" alt="Orange Crochet Cardigan">
-        <p>Cozy handmade crochet cardigans crafted with soft bamboo yarn. Available in sizes S, M, and L, with multiple color options.</p>
-        <p class="product-price">$75</p>
-        <a class="buy-button" href="#">Buy Now</a>
-    </article>
+   <article>
+    <h3>Crochet Cardigans</h3>
+    <img src="crochet1.png" alt="Orange Crochet Cardigan">
+
+    <p>Cozy handmade crochet cardigans crafted with soft bamboo yarn. Available in sizes S, M, and L, with multiple color options.</p>
+
+    <p class="product-price">$75</p>
+
+    <div id="paypal-container-TLPBV8PAVYNEE"></div>
+
+    <script>
+      paypal.HostedButtons({
+        hostedButtonId: "TLPBV8PAVYNEE",
+      }).render("#paypal-container-TLPBV8PAVYNEE")
+    </script>
+</article>
 
     <article>
         <h3>Crochet Bags</h3>
