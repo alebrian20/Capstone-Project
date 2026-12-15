@@ -585,8 +585,13 @@ height: 120px;
     document.getElementById("email-contact").appendChild(emailLink);
 </script>
  <script>
-    const sections = document.querySelectorAll("#home, #shop, #about, #contact");
-    const navLinks = document.querySelectorAll('nav a[href^="#"]');
+    const sections = document.querySelectorAll(
+        "#home, #shop, #about, #socials, #contact"
+    );
+
+    const navLinks = document.querySelectorAll(
+        'nav a[href^="#"]'
+    );
 
     function setActiveLink(sectionId) {
         navLinks.forEach((link) => {
@@ -600,25 +605,34 @@ height: 120px;
 
     function updateActiveSection() {
         let currentSection = "home";
-        const scrollPosition = window.scrollY + 180;
+
+        const activationLine = window.scrollY + 170;
 
         sections.forEach((section) => {
-            if (section.offsetTop <= scrollPosition) {
+            const sectionTop =
+                section.getBoundingClientRect().top + window.scrollY;
+
+            if (sectionTop <= activationLine) {
                 currentSection = section.id;
             }
         });
+
+        if (currentSection === "socials") {
+            currentSection = "contact";
+        }
 
         setActiveLink(currentSection);
     }
 
     navLinks.forEach((link) => {
         link.addEventListener("click", () => {
-            setActiveLink(link.getAttribute("href").substring(1));
+            const sectionId = link.getAttribute("href").substring(1);
+            setActiveLink(sectionId);
         });
     });
 
     window.addEventListener("scroll", updateActiveSection);
     window.addEventListener("load", updateActiveSection);
-</script>  
+</script>
 </body>
 </html>
