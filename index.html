@@ -565,6 +565,7 @@ height: 120px;
     <footer>
         <p>2026 The Crochet Godmother. All rights reserved.</p>
     </footer>
+    
     <script>
   paypal.HostedButtons({
     hostedButtonId: "TLPBV8PAVYNEE",
@@ -603,29 +604,41 @@ height: 120px;
 
     document.getElementById("email-contact").appendChild(emailLink);
 </script>
-    <script>
+ <script>
     const sections = document.querySelectorAll("#home, #shop, #about, #contact");
     const navLinks = document.querySelectorAll('nav a[href^="#"]');
 
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
-                navLinks.forEach((link) => {
-                    link.classList.remove("active");
+    function setActiveLink(sectionId) {
+        navLinks.forEach((link) => {
+            link.classList.remove("active");
 
-                    if (link.getAttribute("href") === "#" + entry.target.id) {
-                        link.classList.add("active");
-                    }
-                });
+            if (link.getAttribute("href") === "#" + sectionId) {
+                link.classList.add("active");
             }
         });
-    }, {
-        threshold: 0.5
+    }
+
+    function updateActiveSection() {
+        let currentSection = "home";
+        const scrollPosition = window.scrollY + 180;
+
+        sections.forEach((section) => {
+            if (section.offsetTop <= scrollPosition) {
+                currentSection = section.id;
+            }
+        });
+
+        setActiveLink(currentSection);
+    }
+
+    navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+            setActiveLink(link.getAttribute("href").substring(1));
+        });
     });
 
-    sections.forEach((section) => {
-        observer.observe(section);
-    });
-</script>
+    window.addEventListener("scroll", updateActiveSection);
+    window.addEventListener("load", updateActiveSection);
+</script>  
 </body>
 </html>
