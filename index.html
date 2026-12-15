@@ -574,16 +574,25 @@ height: 120px;
   }).render("#paypal-container-ML34CTEXV7HLS");
 </script>
     <script>
-    const emailUser = "jasminebetts1120";
-    const emailDomain = "gmail.com";
-    const emailAddress = emailUser + "@" + emailDomain;
+    document.addEventListener("DOMContentLoaded", function() {
+        var name1 = "jasmine";
+        var name2 = "betts";
+        var name3 = "1120";
 
-    const emailLink = document.createElement("a");
-    emailLink.href = "mailto:" + emailAddress;
-    emailLink.textContent = emailAddress;
+        var domain1 = "gm";
+        var domain2 = "ail";
+        var ending = "com";
 
-    document.getElementById("email-contact").appendChild(emailLink);
+        var email = name1 + name2 + name3 +
+                    "@" + domain1 + domain2 + "." + ending;
+
+        var target = document.getElementById("email-contact");
+
+        target.setAttribute("href", "mailto:" + email);
+        target.textContent = email;
+    });
 </script>
+
    <script>
     const sections = document.querySelectorAll(
         "#home, #shop, #about, #contact"
