@@ -355,7 +355,55 @@ footer p {
     margin-top: 32px;
     border-radius: 16px;
 }
-        
+
+.about-content {
+position: relative;
+max-width: 700px;
+margin: 0 auto;
+}
+
+.about-photo-wrap {
+position: relative;
+width: 100%;
+min-height: 450px;
+}
+
+.about-main-photo {
+width: 100%;
+max-width: 450px;
+display: block;
+margin: 0 auto;
+border-radius: 10px;
+}
+
+.about-product {
+position: absolute;
+width: 180px;
+height: 180px;
+object-fit: cover;
+border-radius: 10px;
+box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.about-product-bag {
+right: 0;
+top: 20px;
+}
+
+.about-product-cardigan {
+left: 0;
+bottom: 20px;
+}
+
+@media (max-width: 540px) {
+.about-photo-wrap {
+min-height: 350px;
+}
+
+.about-product {
+width: 120px;
+height: 120px;
+}       
 </style>
 </head>
 
