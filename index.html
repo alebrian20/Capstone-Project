@@ -585,73 +585,103 @@ height: 120px;
     document.getElementById("email-contact").appendChild(emailLink);
 </script>
    <script>
-   const sections = document.querySelectorAll(
-   "#home, #shop, #about, #contact"
-   );
+    const sections = document.querySelectorAll(
+        "#home, #shop, #about, #contact"
+    );
 
-   const navLinks = document.querySelectorAll(
-   'nav a[href^="#"]'
-   );
+    const navLinks = document.querySelectorAll(
+        'nav a[href^="#"]'
+    );
 
-  let scrollTimer;
+    let programmaticScroll = false;
+    let scrollTimer;
+    let fallbackTimer;
 
-  function setActiveLink(sectionId) {
-  navLinks.forEach((link) => {
-  link.classList.remove("active");
+    function setActiveLink(sectionId) {
+        navLinks.forEach((link) => {
+            link.classList.toggle(
+                "active",
+                link.getAttribute("href") === "#" + sectionId
+            );
+        });
+    }
 
-  if (link.getAttribute("href") === "#" + sectionId) {
-  link.classList.add("active");
-  }
-  });
-  }
+    function updateActiveSection() {
+        const marker = 150;
+        let currentSection = "home";
 
-  function updateActiveSection() {
-  let currentSection = "home";
-  const activationLine = window.scrollY + 160;
+        if (
+            window.innerHeight + window.scrollY >=
+            document.documentElement.scrollHeight - 5
+        ) {
+            setActiveLink("contact");
+            return;
+        }
 
-  sections.forEach((section) => {
-  const sectionTop =
-  section.getBoundingClientRect().top + window.scrollY;
+        sections.forEach((section) => {
+            const position = section.getBoundingClientRect();
 
-  if (sectionTop <= activationLine) {
-  currentSection = section.id;
-  }
-  });
+            if (position.top <= marker && position.bottom > marker) {
+                currentSection = section.id;
+            }
+        });
 
-  setActiveLink(currentSection);
-  }
+        setActiveLink(currentSection);
+    }
 
-  navLinks.forEach((link) => {
-  link.addEventListener("click", (event) => {
-  event.preventDefault();
+    navLinks.forEach((link) => {
+        link.addEventListener("click", (event) => {
+            event.preventDefault();
 
-  const sectionId = link.getAttribute("href").substring(1);
-  const targetSection = document.getElementById(sectionId);
+            const sectionId = link.getAttribute("href").substring(1);
+            const target = document.getElementById(sectionId);
 
-if (targetSection) {
-setActiveLink(sectionId);
+            if (!target) return;
 
-const targetPosition =
-targetSection.getBoundingClientRect().top +
-window.scrollY - 130;
 
-window.scrollTo({
-top: targetPosition,
-behavior: "smooth"
-});
-}
-});
-});
+            setActiveLink(sectionId);
 
-window.addEventListener("scroll", () => {
-clearTimeout(scrollTimer);
+            programmaticScroll = true;
 
-scrollTimer = setTimeout(() => {
-updateActiveSection();
-}, 150);
-});
+            clearTimeout(scrollTimer);
+            clearTimeout(fallbackTimer);
 
-window.addEventListener("load", updateActiveSection);
+            const targetPosition =
+                target.getBoundingClientRect().top +
+                window.scrollY - 130;
+
+            window.scrollTo({
+                top: targetPosition,
+                behavior: "smooth"
+            });
+
+            
+            fallbackTimer = setTimeout(() => {
+                programmaticScroll = false;
+                updateActiveSection();
+            }, 2000);
+        });
+    });
+
+    window.addEventListener("scroll", () => {
+        if (programmaticScroll) return;
+
+        clearTimeout(scrollTimer);
+
+        scrollTimer = setTimeout(() => {
+            updateActiveSection();
+        }, 100);
+    });
+
+    window.addEventListener("scrollend", () => {
+        if (programmaticScroll) {
+            clearTimeout(fallbackTimer);
+            programmaticScroll = false;
+            updateActiveSection();
+        }
+    });
+
+    window.addEventListener("load", updateActiveSection);
 </script>
 </body>
 </html>
