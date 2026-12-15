@@ -603,5 +603,29 @@ height: 120px;
 
     document.getElementById("email-contact").appendChild(emailLink);
 </script>
+    <script>
+    const sections = document.querySelectorAll("#home, #shop, #about, #contact");
+    const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+                navLinks.forEach((link) => {
+                    link.classList.remove("active");
+
+                    if (link.getAttribute("href") === "#" + entry.target.id) {
+                        link.classList.add("active");
+                    }
+                });
+            }
+        });
+    }, {
+        threshold: 0.5
+    });
+
+    sections.forEach((section) => {
+        observer.observe(section);
+    });
+</script>
 </body>
 </html>
