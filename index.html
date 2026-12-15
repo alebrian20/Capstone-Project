@@ -448,13 +448,8 @@ height: 120px;
    <article>
     <h3>Crochet Cardigans</h3>
     <img src="crochet1.png" alt="Orange Crochet Cardigan">
-
     <p>Cozy handmade crochet cardigans crafted with soft bamboo yarn. Available in sizes S, M, and L, with multiple color options.</p>
-
-    <p class="product-price">$75</p>
-
     <div id="paypal-container-TLPBV8PAVYNEE"></div>
-
 </article>
 
     <article>
@@ -468,7 +463,6 @@ height: 120px;
         <h3>Crochet Blankets</h3>
         <img src="crochet3.png" alt="Cozy Green Crochet Blanket">
         <p>Soft, warm handmade crochet blankets featuring unique patterns and cozy textures.</p>
-        <p class="product-price">$90</p>
         <div id="paypal-container-V2498QE5X5B3N"></div>
     </article>
 
@@ -476,7 +470,6 @@ height: 120px;
         <h3>Crochet Beanies</h3>
         <img src="crochet4.png" alt="Colorful and White Crochet Beanies">
         <p>Warm and comfortable handmade crochet beanies. Available in a variety of colors and patterns.</p>
-        <p class="product-price">$25</p>
         <div id="paypal-container-4X4R5EVFF3ND4"></div>
     </article>
 
@@ -484,7 +477,6 @@ height: 120px;
         <h3>Crochet Ruffle Hats</h3>
         <img src="crochet5.png" alt="Crochet Ruffle Hat">
         <p>Handmade crochet hats featuring playful ruffled brims and soft pastel colors.</p>
-        <p class="product-price">$35</p>
         <div id="paypal-container-26AG95RCQDHSC"></div>
     </article>
 
@@ -492,7 +484,6 @@ height: 120px;
         <h3>Crochet Scrunchies</h3>
         <img src="crochet6.png" alt="Colorful Crochet Scrunchies">
         <p>Colorful handmade crochet scrunchies. Each set includes two scrunchies.</p>
-        <p class="product-price">$15</p>
        <div id="paypal-container-H4YU6YGNSDFRS"></div>
     </article>
 
@@ -500,7 +491,6 @@ height: 120px;
         <h3>Crochet Ski Masks</h3>
         <img src="crochet7.png" alt="Crochet Ski Mask">
         <p>Bold handmade crochet ski masks with a comfortable fit. Available in multiple colors.</p>
-        <p class="product-price">$30</p>
         <div id="paypal-container-DMBPCCC3N3LWQ"></div>
     </article>
 
@@ -508,7 +498,6 @@ height: 120px;
         <h3>Crochet Durags</h3>
         <img src="crochet8.png" alt="Crochet Durags">
         <p>Fashionable handmade crochet durags made with breathable yarn and available in multiple colors.</p>
-        <p class="product-price">$30</p>
         <div id="paypal-container-ML34CTEXV7HLS"></div>
     </article>
 
@@ -559,16 +548,18 @@ height: 120px;
     </div>
 </section>
 
-        <section id="contact" aria-labelledby="contact-heading">
-            <h2 id="contact-heading">Contact</h2>
+        <section id="contact" aria-labelledby="contact-message">
+        <p id="contact-message">
+        Questions or custom order requests? Reach out anytime!<br>
 
-              <p>
-             Questions or custom order requests? Reach out anytime!<br>
-    Email: <a href="mailto:jasminebetts1120@gmail.com">jasminebetts1120@gmail.com</a><br>
-    Instagram: <a href="https://www.instagram.com/_thefashiongodmother/" target="_blank" rel="noopener noreferrer">@_thefashiongodmother</a><br>
-    TikTok: <a href="https://www.tiktok.com/@jasmine_nicole119" target="_blank" rel="noopener noreferrer">@jasmine_nicole119</a>
-              </p>
-        </section>
+        Email: <span id="email-contact"></span><br>
+
+        Instagram: <a href="https://www.instagram.com/_thefashiongodmother/" target="_blank" rel="noopener noreferrer">@_thefashiongodmother</a><br>
+
+        TikTok: <a href="https://www.tiktok.com/@jasmine_nicole119" target="_blank" rel="noopener noreferrer">@jasmine_nicole119</a>
+    </p>
+
+</section>
     </main>
 
     <footer>
@@ -600,6 +591,17 @@ height: 120px;
           paypal.HostedButtons({
     hostedButtonId: "ML34CTEXV7HLS",
   }).render("#paypal-container-ML34CTEXV7HLS");
+</script>
+    <script>
+    const emailUser = "jasminebetts1120";
+    const emailDomain = "gmail.com";
+    const emailAddress = emailUser + "@" + emailDomain;
+
+    const emailLink = document.createElement("a");
+    emailLink.href = "mailto:" + emailAddress;
+    emailLink.textContent = emailAddress;
+
+    document.getElementById("email-contact").appendChild(emailLink);
 </script>
 </body>
 </html>
