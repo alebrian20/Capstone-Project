@@ -584,55 +584,74 @@ height: 120px;
 
     document.getElementById("email-contact").appendChild(emailLink);
 </script>
- <script>
-    const sections = document.querySelectorAll(
-        "#home, #shop, #about, #socials, #contact"
-    );
+   <script>
+   const sections = document.querySelectorAll(
+   "#home, #shop, #about, #contact"
+   );
 
-    const navLinks = document.querySelectorAll(
-        'nav a[href^="#"]'
-    );
+   const navLinks = document.querySelectorAll(
+   'nav a[href^="#"]'
+   );
 
-    function setActiveLink(sectionId) {
-        navLinks.forEach((link) => {
-            link.classList.remove("active");
+  let scrollTimer;
 
-            if (link.getAttribute("href") === "#" + sectionId) {
-                link.classList.add("active");
-            }
-        });
-    }
+  function setActiveLink(sectionId) {
+  navLinks.forEach((link) => {
+  link.classList.remove("active");
 
-    function updateActiveSection() {
-        let currentSection = "home";
+  if (link.getAttribute("href") === "#" + sectionId) {
+  link.classList.add("active");
+  }
+  });
+  }
 
-        const activationLine = window.scrollY + 170;
+  function updateActiveSection() {
+  let currentSection = "home";
+  const activationLine = window.scrollY + 160;
 
-        sections.forEach((section) => {
-            const sectionTop =
-                section.getBoundingClientRect().top + window.scrollY;
+  sections.forEach((section) => {
+  const sectionTop =
+  section.getBoundingClientRect().top + window.scrollY;
 
-            if (sectionTop <= activationLine) {
-                currentSection = section.id;
-            }
-        });
+  if (sectionTop <= activationLine) {
+  currentSection = section.id;
+  }
+  });
 
-        if (currentSection === "socials") {
-            currentSection = "contact";
-        }
+  setActiveLink(currentSection);
+  }
 
-        setActiveLink(currentSection);
-    }
+  navLinks.forEach((link) => {
+  link.addEventListener("click", (event) => {
+  event.preventDefault();
 
-    navLinks.forEach((link) => {
-        link.addEventListener("click", () => {
-            const sectionId = link.getAttribute("href").substring(1);
-            setActiveLink(sectionId);
-        });
-    });
+  const sectionId = link.getAttribute("href").substring(1);
+  const targetSection = document.getElementById(sectionId);
 
-    window.addEventListener("scroll", updateActiveSection);
-    window.addEventListener("load", updateActiveSection);
+if (targetSection) {
+setActiveLink(sectionId);
+
+const targetPosition =
+targetSection.getBoundingClientRect().top +
+window.scrollY - 130;
+
+window.scrollTo({
+top: targetPosition,
+behavior: "smooth"
+});
+}
+});
+});
+
+window.addEventListener("scroll", () => {
+clearTimeout(scrollTimer);
+
+scrollTimer = setTimeout(() => {
+updateActiveSection();
+}, 150);
+});
+
+window.addEventListener("load", updateActiveSection);
 </script>
 </body>
 </html>
