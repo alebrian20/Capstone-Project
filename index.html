@@ -616,28 +616,37 @@ height: 120px;
         });
     }
 
-    function updateActiveSection() {
-        const marker = 150;
-        let currentSection = "home";
+   function updateActiveSection() {
+    const viewportHeight = window.innerHeight;
+    let currentSection = null;
 
-        if (
-            window.innerHeight + window.scrollY >=
-            document.documentElement.scrollHeight - 5
-        ) {
-            setActiveLink("contact");
-            return;
-        }
+    // Keep Contact highlighted at the bottom of the page.
+    if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 5
+    ) {
+        setActiveLink("contact");
+        return;
+    }
 
-        sections.forEach((section) => {
-            const position = section.getBoundingClientRect();
+    sections.forEach((section) => {
+        const position = section.getBoundingClientRect();
 
-            if (position.top <= marker && position.bottom > marker) {
-                currentSection = section.id;
-            }
-        });
+        const visibleTop = Math.max(position.top, 0);
+        const visibleBottom = Math.min(position.bottom, viewportHeight);
+        const visibleHeight = Math.max(0, visibleBottom - visibleTop);
 
-        setActiveLink(currentSection);
-    }
+        // A section must occupy more than 50% of the viewport.
+        if (visibleHeight > viewportHeight * 0.5) {
+            currentSection = section.id;
+        }
+    });
+
+    // Change the indicator only when a section passes the threshold.
+    if (currentSection) {
+        setActiveLink(currentSection);
+    }
+}
 
     navLinks.forEach((link) => {
         link.addEventListener("click", (event) => {
