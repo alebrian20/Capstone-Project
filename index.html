@@ -474,7 +474,41 @@ height: 120px;
         <h3>Crochet Durags</h3>
         <img src="crochet8.png" alt="Crochet Durags">
         <p>Fashionable handmade crochet durags made with breathable yarn and available in multiple colors.</p>
-        <div id="paypal-container-ML34CTEXV7HLS"></div>
+        <div>
+    <style>
+        .pp-ML34CTEXV7HLS {
+            text-align: center;
+            border: none;
+            border-radius: 8px;
+            min-width: 11.625rem;
+            padding: 0 2rem;
+            height: 2rem;
+            font-weight: bold;
+            background-color: #FFD140;
+            color: #000000;
+            font-family: Georgia, serif;
+            font-size: 0.875rem;
+            cursor: pointer;
+        }
+    </style>
+
+    <form action="https://www.paypal.com/ncp/payment/ML34CTEXV7HLS"
+          method="post"
+          target="_blank"
+          style="display:inline-grid;justify-items:center;gap:0.5rem;">
+
+        <input class="pp-ML34CTEXV7HLS"
+               type="submit"
+               value="Pay Now" />
+
+        <div style="font-size:0.75rem;">
+            Powered by
+            <img src="https://www.paypalobjects.com/paypal-ui/logos/svg/paypal-wordmark-color.svg"
+                 alt="PayPal"
+                 style="height:0.875rem;width:auto;display:inline;vertical-align:middle;" />
+        </div>
+    </form>
+</div>
     </article>
 
 </section>
@@ -565,9 +599,6 @@ height: 120px;
           paypal.HostedButtons({
     hostedButtonId: "DMBPCCC3N3LWQ",
   }).render("#paypal-container-DMBPCCC3N3LWQ");
-          paypal.HostedButtons({
-    hostedButtonId: "ML34CTEXV7HLS",
-  }).render("#paypal-container-ML34CTEXV7HLS");
 </script>
     <script>
     document.addEventListener("DOMContentLoaded", function() {
